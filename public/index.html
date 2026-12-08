@@ -94,11 +94,7 @@
         .msg-grouped{margin-top:2px !important;}
     </style>
     <head>
-        <script>
-            if (!localStorage.getItem('loginToken') || !localStorage.getItem('userDbKey')) {
-                window.location.replace('/login.html');
-            }
-        </script>
+        
         <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
@@ -130,7 +126,6 @@
         <link rel="stylesheet" href="/css/calling.css">
         <link href="https://cdn.jsdelivr.net/gh/google/code-prettify@master/src/prettify.css" rel="stylesheet" />
         <script src="/js/tailwind.js" defer></script>
-        <script src="/js/login.js" defer></script>
         <script src="/js/maintenance.js" defer></script>
         <script src="/js/particles.js" defer></script>
         <script src="/js/mouse.js" defer></script>
@@ -2193,10 +2188,7 @@
                         </div>
                         <div class="p-8">
                             <ul class="space-y-3">
-                            <li class="flex items-start gap-3" style="color: #cbd5e1;">
-                                <span style="color: var(--color-accent); flex-shrink: 0; font-weight: bold;">✓</span>
-                                <span>New Login System with enhanced security</span>
-                            </li>
+                            
                             <li class="flex items-start gap-3" style="color: #cbd5e1;">
                                 <span style="color: var(--color-accent); flex-shrink: 0; font-weight: bold;">✓</span>
                                 <span>New Chat Cooldown system to prevent spam</span>
@@ -3426,23 +3418,7 @@
         } else {
             checkTermsOnLoad();
         }
-        </script>
-            <script>
-            document.addEventListener('DOMContentLoaded', async () => {
-            const token = localStorage.getItem('loginToken');
-            if (!token) {
-                window.location.href = '/login.html';
-                return;
-            }
-
-            const valid = await verifyToken(token);
-            if (!valid) {
-                localStorage.removeItem('loginToken');
-                window.location.href = '/login.html';
-            }
-            });
-        </script>
-        <script>
+        
     function updateSystemStatus() {
         const now = new Date();
 
@@ -3680,48 +3656,7 @@
     })();
     </script>
     </body>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const dbKey = localStorage.getItem('userDbKey');
-            const token = localStorage.getItem('loginToken');
-
-            if (!token || !dbKey) {
-                window.location.href = '/login.html';
-                return;
-            }
-
-            const initCheck = setInterval(() => {
-                if (typeof firebase !== 'undefined' && firebase.apps.length) {
-                    clearInterval(initCheck);
-                    const db = firebase.database();
-                    
-                    db.ref(`logged_users/${dbKey}`).once('value').then((snap) => {
-                        if (!snap.exists()) {
-                            setTimeout(() => {
-                                db.ref(`logged_users/${dbKey}`).once('value').then((retrySnap) => {
-                                    if (!retrySnap.exists()) {
-                                        window.location.href = '/login.html';
-                                    }
-                                });
-                            }, 3000);
-                        }
-                    });
-
-                    db.ref(`logged_users/${dbKey}`).on('value', (snap) => {
-                        if (localStorage.getItem('loginToken') && snap.val() === null) {
-                            setTimeout(() => {
-                                db.ref(`logged_users/${dbKey}`).once('value', (s) => {
-                                    if(!s.exists()) {
-                                        window.location.href = '/login.html';
-                                    }
-                                });
-                            }, 1000);
-                        }
-                    });
-                }
-            }, 100);
-        });
-    </script>
+    
     <script>
         function updateOverlayUserInfo() {
         const userKey = localStorage.getItem('userDbKey');

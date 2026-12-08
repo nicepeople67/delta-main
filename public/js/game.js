@@ -1,4 +1,4 @@
-const CDN_BASE_URL = "https://cdn.jsdelivr.net/gh/ethanlb34/Delta-Games@main/";
+const CDN_BASE_URL = "https://cdn.jsdelivr.net/gh/asemits/nebula-games@main/";
 
 const GAMES_PER_PAGE = 30;
 window.currentPage = 1;
@@ -1656,7 +1656,7 @@ window.initGameGrid = function() {
 
     renderFilterButtons(); 
     updateFavoritesCount(); 
-    if (CDN_BASE_URL.includes("ethanlb34/Delta-Games@main/")) {
+    if (CDN_BASE_URL.includes("asemits/nebula-games@main/")) {
         if (window.showFNF) {
             currentFilteredGames = GAMES;
         } else {
