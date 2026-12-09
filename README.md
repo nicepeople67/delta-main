@@ -1,7 +1,7 @@
 <h1>Delta</h1>
 <h2>Play any game. Choose Delta.</h2>
 <h3>About</h3>
-Delta V10 provides access to 1,800+ games, fast proxies, a chat, and an AI assistant.
+Delta provides access to 1,800+ games, fast proxies, a chat, and an AI assistant.
 <h4>Game Library</h4>
 Explore our 1800+ games.
 <h4>Secure Proxies</h4>
